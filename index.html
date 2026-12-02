@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Sapa AJAX</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f0f0; display: flex; justify-content: center; padding: 40px 16px; }
+    .card { background: #fff; width: 100%; max-width: 420px; padding: 28px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,.1); text-align: center; }
+    h1 { font-size: 24px; color: #222; }
+    label { display: block; text-align: left; font-size: 13px; font-weight: bold; color: #444; margin: 20px 0 6px; }
+    input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+    button { margin-top: 16px; padding: 8px 22px; background: #007bff; color: #fff; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    h2 { font-size: 18px; margin: 20px 0 12px; }
+    #hasil { text-align: left; padding: 12px; border-radius: 6px; background: #f8f8f8; border: 1px solid #e5e5e5; font-weight: bold; }
+    #hasil.error { background: #ffe5e5; border-color: #ff8a8a; color: #b71c1c; }
+    #hasil.sukses { background: #e6ffed; border-color: #6fcf7f; color: #1b7a2b; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Form Sapa Menggunakan AJAX dan PHP</h1>
+
+    <label for="nama">Masukkan Nama Anda:</label>
+    <input type="text" id="nama" placeholder="Contoh: Chika">
+
+    <button id="btnKirim">Kirim</button>
+
+    <h2>Respon Server:</h2>
+    <div id="hasil">Menunggu input...</div>
+  </div>
+
+  <script>
+    const inputNama = document.getElementById('nama');
+    const hasil = document.getElementById('hasil');
+
+    document.getElementById('btnKirim').addEventListener('click', function () {
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', 'server.php', true);
+      xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+
+      xhr.onload = function () {
+        hasil.textContent = xhr.responseText;
+        hasil.className = (xhr.status === 200) ? 'sukses' : 'error';
+      };
+
+      xhr.send('nama=' + encodeURIComponent(inputNama.value));
+    });
+  </script>
+</body>
+</html>
